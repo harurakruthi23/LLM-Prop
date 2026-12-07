@@ -32,6 +32,7 @@ PREPROCESSING_PATH = MODEL_DIR / "preprocessing.joblib"
 FRONTEND_DIR = BASE_DIR / "LLM-Prop-main" / "frontend"
 
 DEVICE = torch.device("cpu")
+torch.set_num_threads(1)
 
 # ==========================================
 # 2. MODEL ARCHITECTURE
@@ -124,7 +125,10 @@ print("Loading T5-small encoder...")
 
 tokenizer = AutoTokenizer.from_pretrained("t5-small")
 
-text_encoder = T5EncoderModel.from_pretrained("t5-small")
+text_encoder = T5EncoderModel.from_pretrained(
+    "t5-small",
+    torch_dtype=torch.float16
+)
 
 text_encoder.to(DEVICE)
 text_encoder.eval()
