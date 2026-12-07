@@ -1,0 +1,11 @@
+﻿--extra-index-url https://download.pytorch.org/whl/cpu
+
+numpy
+pandas
+torch
+joblib
+Flask
+transformers
+sentencepiece
+pymatgen
+scikit-learn

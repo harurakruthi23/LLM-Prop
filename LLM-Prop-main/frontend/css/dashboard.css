@@ -1,0 +1,335 @@
+/* =========================
+   GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #030b1c;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: #050d20;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    background: linear-gradient(90deg, #3498ff, #a64dff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.back-button {
+    text-decoration: none;
+    color: #ffffff;
+    border: 1px solid #6475a5;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    background: #386eff;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 50px 0;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tagline {
+    color: #45d9ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.heading h1 {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.heading h1 span {
+    background: linear-gradient(90deg, #369dff, #b34dff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.heading > p:last-child {
+    color: #aebbd5;
+    line-height: 1.7;
+}
+
+/* =========================
+   PREDICTION CARD
+========================= */
+
+.prediction-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 35px;
+    padding: 35px;
+    border: 1px solid rgba(91, 140, 255, 0.3);
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 31, 65, 0.95),
+        rgba(12, 17, 43, 0.95)
+    );
+    box-shadow: 0 0 35px rgba(40, 90, 255, 0.1);
+}
+
+/* =========================
+   INPUT SECTION
+========================= */
+
+.input-section h2,
+.results-section h2 {
+    font-size: 24px;
+    margin-bottom: 28px;
+}
+
+.input-section label {
+    display: block;
+    color: #dce7ff;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 115px;
+    resize: vertical;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    border: 1px solid #344c7c;
+    background: #07142d;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+}
+
+textarea:focus {
+    border-color: #548cff;
+    box-shadow: 0 0 12px rgba(65, 125, 255, 0.2);
+}
+
+textarea::placeholder {
+    color: #8291b0;
+}
+
+/* =========================
+   CIF UPLOAD
+========================= */
+
+.upload-box {
+    border: 2px dashed #536da8;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    background: rgba(40, 75, 150, 0.1);
+    margin-bottom: 20px;
+}
+
+.upload-box input {
+    display: block;
+    width: 100%;
+    color: #cbd9f5;
+    margin-bottom: 12px;
+}
+
+.upload-box p {
+    color: #d8e5ff;
+    margin-bottom: 8px;
+}
+
+.upload-box small {
+    color: #8195bd;
+}
+
+.or-text {
+    text-align: center;
+    color: #8fa2c8;
+    margin: 15px 0;
+}
+
+.cif-input {
+    min-height: 150px;
+}
+
+/* =========================
+   PREDICT BUTTON
+========================= */
+
+#predictButton {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #318fff, #a044f5);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#predictButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(100, 90, 255, 0.4);
+}
+
+#predictButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#statusMessage {
+    margin-top: 18px;
+    text-align: center;
+    color: #55d9ff;
+    font-size: 14px;
+}
+
+/* =========================
+   RESULTS SECTION
+========================= */
+
+.results-section {
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-description {
+    color: #98a9c9;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.result-card {
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(74, 135, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(20, 43, 85, 0.55);
+    transition: 0.3s;
+}
+
+.result-card:hover {
+    border-color: #6a8fff;
+    box-shadow: 0 0 15px rgba(65, 120, 255, 0.15);
+}
+
+.result-card h3 {
+    color: #a9bbdf;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.result-card p {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.result-card span {
+    color: #55cfff;
+    font-size: 13px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    padding: 35px 10px;
+    color: #8292b3;
+    font-size: 13px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+
+    .prediction-card {
+        grid-template-columns: 1fr;
+    }
+
+    .results-section {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 30px;
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 92%;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .container {
+        padding-top: 35px;
+    }
+
+    .prediction-card {
+        padding: 20px;
+    }
+}

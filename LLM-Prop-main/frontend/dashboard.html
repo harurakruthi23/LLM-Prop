@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LLM-Prop++ | Material Predictions</title>
+
+    <link rel="stylesheet" href="/assets/css/dashboard.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">LLM-Prop<span>++</span></div>
+
+        <a href="/" class="back-button">← Back to Home</a>
+
+    <main class="container">
+
+        <section class="heading">
+            <p class="tagline">AI-POWERED MATERIALS DISCOVERY</p>
+
+            <h1>Crystal Property <span>Prediction</span></h1>
+
+            <p>
+                Enter your material description and upload its CIF structure
+                to predict its physical and electronic properties.
+            </p>
+        </section>
+
+        <section class="prediction-card">
+
+            <div class="input-section">
+
+                <h2>Material Information</h2>
+
+                <label for="description">
+                    Material Description
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Enter the material description..."
+                    required
+                ></textarea>
+
+                <label for="cifFile">
+                    Upload CIF Structure
+                </label>
+
+                <div class="upload-box">
+                    <input
+                        type="file"
+                        id="cifFile"
+                        accept=".cif"
+                    >
+
+                    <p>Choose a CIF file from your computer</p>
+                    <small>Supported format: .cif</small>
+                </div>
+
+                <p class="or-text">OR paste CIF structure below</p>
+
+                <textarea
+                    id="cifText"
+                    class="cif-input"
+                    placeholder="Paste your CIF structure here..."
+                ></textarea>
+
+                <button id="predictButton" onclick="predictMaterial()">
+                    Predict Properties →
+                </button>
+
+                <p id="statusMessage"></p>
+
+            </div>
+
+            <div class="results-section">
+
+                <h2>Prediction Results</h2>
+
+                <p class="result-description">
+                    Your predicted material properties will appear here.
+                </p>
+
+                <div class="result-card">
+                    <h3>Band Gap</h3>
+                    <p id="bandGap">--</p>
+                    <span>eV</span>
+                </div>
+
+                <div class="result-card">
+                    <h3>Volume</h3>
+                    <p id="volume">--</p>
+                    <span>Å³</span>
+                </div>
+
+                <div class="result-card">
+                    <h3>Band Gap Type</h3>
+                    <p id="bandGapType">--</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Direct Band Gap Score</h3>
+                    <p id="directProbability">--</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>LLM-Prop++ | AI-Powered Crystal Property Prediction</p>
+        </footer>
+
+    </main>
+
+    <script src="/assets/js/dashboard.js"></script>
+
+</body>
+</html>
