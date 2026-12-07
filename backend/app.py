@@ -123,15 +123,8 @@ print("Trained model loaded successfully!")
 
 print("Loading T5-small encoder...")
 
-tokenizer = AutoTokenizer.from_pretrained("t5-small")
-
-text_encoder = T5EncoderModel.from_pretrained(
-    "t5-small",
-    torch_dtype=torch.float16
-)
-
-text_encoder.to(DEVICE)
-text_encoder.eval()
+tokenizer = None
+text_encoder = None
 
 print("T5-small encoder loaded successfully!")
 # ==========================================
@@ -265,12 +258,30 @@ print("Crystal feature extraction functions loaded.")
 
 def generate_text_embedding(description):
 
+    global tokenizer, text_encoder
+
     description = clean_description(description)
 
     if not description:
         raise ValueError("Please provide a material description.")
 
-    # Tokenize description
+    # Load T5 only when prediction is requested
+    if tokenizer is None or text_encoder is None:
+
+        print("Loading T5-small encoder...")
+
+        tokenizer = AutoTokenizer.from_pretrained("t5-small")
+
+        text_encoder = T5EncoderModel.from_pretrained(
+            "t5-small",
+            torch_dtype=torch.float16
+        )
+
+        text_encoder.to(DEVICE)
+        text_encoder.eval()
+
+        print("T5-small encoder loaded successfully!")
+
     inputs = tokenizer(
         [description],
         return_tensors="pt",
@@ -284,7 +295,6 @@ def generate_text_embedding(description):
         for key, value in inputs.items()
     }
 
-    # Generate embeddings
     with torch.no_grad():
 
         outputs = text_encoder(**inputs)
@@ -292,10 +302,8 @@ def generate_text_embedding(description):
         hidden_states = outputs.last_hidden_state
 
         attention_mask = inputs["attention_mask"].unsqueeze(-1)
-
         attention_mask = attention_mask.to(hidden_states.dtype)
 
-        # Masked mean pooling
         pooled = (
             (hidden_states * attention_mask).sum(dim=1)
             / attention_mask.sum(dim=1)
@@ -307,8 +315,6 @@ def generate_text_embedding(description):
         raise ValueError("T5 embedding must contain 512 features.")
 
     return embedding
-
-
 print("T5 embedding function loaded.")
 # ==========================================
 # ==========================================
